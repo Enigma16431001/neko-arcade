@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>つりネコ！｜ タップで一匹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#28abfb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="タップした瞬間に釣れる！ 南の島で大物をねらって、全24種の図鑑を完成させよう。">
+<link rel="icon" href="fish.png">
+<link rel="apple-touch-icon" href="fish.png">
+<link rel="stylesheet" href="game.css">
+<script type="module" src="game.js"></script>
+<link rel="stylesheet" href="../home.css">
+</head>
+<body>
+<main id="play">
+ <canvas id="island" aria-hidden="true"></canvas>
+ <h1 aria-label="つりネコ！"><canvas id="logo" width="918" height="252"></canvas></h1>
+ <header>
+  <div id="best"><svg viewBox="0 0 36 36" aria-hidden="true"><g stroke-linejoin="round" stroke="#10274a" stroke-width="2.5"><path d="M9 7H2q-1 11 11 11M27 7h7q1 11-11 11" fill="#ffc439"/><path d="M16 20h4v9h-4zM9 29h18v4H9z" fill="#ffb02f"/><path d="M7 4h22q0 19-11 19T7 4" fill="#ffd036"/><path d="M6 3h24v4H6Z" fill="#fff18c"/></g><path d="m18 8 2 4 4 .4-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.4Z" fill="#e77b14"/></svg><div><small>最大サイズ</small><strong id="max">0.0</strong><span> cm</span></div></div>
+  <div class="tools">
+   <button id="album" aria-label="図鑑を開く"><svg viewBox="0 0 32 30" fill="#ffda44" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="M16 7Q11 3 2 5v20q8-2 14 2 6-4 14-2V5q-9-2-14 2z"/><path d="M16 7v19"/><path d="m6 10 6 .6M6 15l6 .5m8-4.9 6-.6m-6 5.5 6-.5" stroke-width="1.6"/></svg>図鑑 <small id="progress">1/24</small></button>
+   <a href="../" class="arcade-home" aria-label="ゲーム一覧に戻る" title="ゲーム一覧"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2.3 10.8 11 3a1.5 1.5 0 0 1 2 0l8.7 7.8a1.4 1.4 0 0 1-1 2.4h-1.1v7a1 1 0 0 1-1 1h-4.4v-7H9.8v7H5.4a1 1 0 0 1-1-1v-7H3.3a1.4 1.4 0 0 1-1-2.4Z"/></svg></a>
+   <button id="sound" aria-label="効果音をオフにする" aria-pressed="true">
+    <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 10h5l6-5v18l-6-5H3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path id="waves" d="M18 9q4 5 0 10M22 5q7 9 0 18"/><path id="mute" d="M18.5 10l7 8m0-8-7 8"/></g></svg>
+   </button>
+  </div>
+ </header>
+ <div id="badge" hidden>NEW!</div>
+ <div id="catch" role="status" aria-live="polite" aria-atomic="true">
+  <div id="stars"><canvas width="414" height="63" id="rank"></canvas></div>
+  <div id="name"></div>
+  <div id="size"><span id="length"></span> <small>cm</small></div>
+ </div>
+ <button id="again" aria-label="もう一匹釣る">
+  <span class="pad" aria-hidden="true">
+   <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(18 21 21)"><circle cx="29" cy="6" r="3.5" stroke-width="3.6"/><path d="M29 10V25a11 11 0 1 1-22 0v-5" stroke-width="5"/><path d="M7 15L4 27l12-3Z" stroke="none" fill="currentColor"/></g></svg>
+   もう一匹！
+  </span>
+ </button>
+</main>
+<dialog id="book" aria-labelledby="bookTitle">
+ <section>
+  <div class="bookTop"><button id="close" aria-label="図鑑を閉じる"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+   <h2 id="bookTitle">つりネコ図鑑</h2>
+   <p id="stats"></p>
+   <div id="track"><i></i></div>
+  </div>
+  <div id="collection"></div>
+ </section>
+</dialog>
+<noscript>JavaScript をオンにしてプレイしてください。</noscript>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0c2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>NEKO PUNCH! ｜ ネコパンチ！</title>
+<meta name="description" content="タイミングを合わせてタップでパンチ！ 1発で結果が出る、1000点満点のネコのボクシングゲーム。">
+<link rel="icon" type="image/png" href="neko.png">
+<link rel="apple-touch-icon" href="neko.png">
+<link rel="stylesheet" href="game.css">
+<script type="module" src="game.js"></script>
+<link rel="stylesheet" href="../home.css">
+</head>
+<body>
+<main>
+ <canvas id="stage" aria-hidden="true"></canvas>
+ <canvas id="graphics" aria-hidden="true"></canvas>
+ <h1 class="sr">NEKO PUNCH! ネコパンチ！</h1>
+ <div class="status">
+  <div class="best"><canvas id="cup" width="96" height="96" aria-hidden="true"></canvas><span id="bestLabel">BEST</span><strong id="best">0</strong></div>
+  <div class="right-tools"><a href="../" class="arcade-home" aria-label="ゲーム一覧に戻る" title="ゲーム一覧"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2.3 10.8 11 3a1.5 1.5 0 0 1 2 0l8.7 7.8a1.4 1.4 0 0 1-1 2.4h-1.1v7a1 1 0 0 1-1 1h-4.4v-7H9.8v7H5.4a1 1 0 0 1-1-1v-7H3.3a1.4 1.4 0 0 1-1-2.4Z"/></svg></a>
+   <button id="sound" aria-label="効果音をオフにする" aria-pressed="true">
+   <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 10h5l6-5v18l-6-5H3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path id="waves" d="M18 9q4 5 0 10M22 5q7 9 0 18"/><path id="cross" d="M18.5 10l7 8m0-8-7 8"/></g></svg>
+  </button></div>
+ </div>
+ <div id="callout">針が<span>真ん中</span>に来たらタップ！</div>
+ <button id="punch" aria-label="パンチ！ 真ん中の星に針が重なったら画面をタップ">
+  <span class="pad" aria-hidden="true">
+   <svg viewBox="0 0 211 44" fill="#fffae8"><g id="pawprint" transform="translate(20 21) rotate(-16) scale(1.14)">
+    <ellipse cx="-12" cy="-4" rx="3.6" ry="5" transform="rotate(-25 -12 -4)"/>
+    <ellipse cx="12" cy="-4" rx="3.6" ry="5" transform="rotate(25 12 -4)"/>
+    <ellipse cx="-4.5" cy="-10" rx="3.9" ry="5.5"/><ellipse cx="4.5" cy="-10" rx="3.9" ry="5.5"/>
+    <path d="M-12 10C-12 5-9 3-6-1Q0-8 6-1C9 3 12 5 12 10Q11 16 4 14Q0 12-4 14Q-11 16-12 10Z"/></g>
+    <g transform="translate(51 1) skewX(-7)">
+     <path d="M8 8L16 10Q14 28 8 38L0 34Q6 25 8 8ZM21 11L28 8Q35 19 40 34L31 38Q28 23 21 11Z"/>
+     <circle cx="36" cy="7" r="5.1" stroke="#fffae8" fill="none" stroke-width="3.5"/>
+     <path d="M51 5L66 13L61 21L46 12ZM48 31Q70 29 78 10L85 15Q78 35 51 40Z"/>
+     <path d="M94 7Q111 6 123 2L128 9L115 12L115 17H130V25H114Q112 37 99 41L94 34Q105 31 105 25H91V17H106V13L96 14Z"/>
+     <path d="M143 4H155L153 26H144ZM144 30H154V39H144Z"/>
+    </g>
+   </svg>
+   <span class="retry"><svg viewBox="0 0 44 44" fill="#fffae8"><use href="#pawprint"/></svg>もう一発！</span>
+  </span>
+ </button>
+ <div id="announce" class="sr" role="status"></div>
+ <noscript>JavaScript をオンにしてプレイしてください。</noscript>
+</main>
+</body>
+</html>

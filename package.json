@@ -1,0 +1,6 @@
+{
+  "name": "neko-arcade",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

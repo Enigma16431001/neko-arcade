@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#44319c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="夕焼けの街をネコと駆け抜ける。タップで屋上を飛び移り、コインをつなげてハイスコアを目指そう。">
+<title>NEKO DASH ｜ ネコダッシュ</title>
+<link rel="icon" type="image/png" href="cat.png">
+<link rel="apple-touch-icon" href="cat.png">
+<link rel="stylesheet" href="game.css">
+<script type="module" src="main.js"></script>
+<link rel="stylesheet" href="../home.css">
+</head>
+<body>
+<main id="game" data-page="home">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="touch" role="button" aria-label="ジャンプ。空中でもう一度押すと二段ジャンプ" hidden></div>
+  <div id="hud">
+   <div id="stats">
+    <div class="value"><canvas id="badge"></canvas><canvas id="label"></canvas><canvas id="score"></canvas></div>
+    <div class="value"><canvas id="gold"></canvas><canvas id="amount"></canvas></div>
+   </div>
+   <div class="tools">
+    <a href="../" class="arcade-home tool" aria-label="ゲーム一覧に戻る" title="ゲーム一覧"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2.3 10.8 11 3a1.5 1.5 0 0 1 2 0l8.7 7.8a1.4 1.4 0 0 1-1 2.4h-1.1v7a1 1 0 0 1-1 1h-4.4v-7H9.8v7H5.4a1 1 0 0 1-1-1v-7H3.3a1.4 1.4 0 0 1-1-2.4Z"/></svg></a>
+   <button id="sound" class="tool" aria-label="効果音"><canvas></canvas></button>
+    <button id="pause" class="tool" aria-label="一時停止" hidden><canvas></canvas></button>
+   </div>
+  </div>
+  <section id="menu" aria-label="タイトル画面">
+   <h1 aria-label="NEKO DASH ネコダッシュ">
+    <canvas id="logo"></canvas><canvas id="sub"></canvas>
+    <canvas class="spark s1"></canvas><canvas class="spark s2"></canvas><canvas class="spark s3"></canvas><canvas class="spark s4"></canvas>
+   </h1>
+   <div class="actions">
+    <button id="play" aria-label="スタート"><canvas></canvas></button>
+    <div class="links">
+     <button id="cats"><canvas></canvas>ネコを選ぶ<span id="dot" hidden></span></button>
+     <i></i>
+     <button id="help"><canvas></canvas>遊び方</button>
+    </div>
+   </div>
+  </section>
+  <div id="charge" hidden>
+    <div class="meter-title"><canvas id="count"></canvas></div>
+    <div class="gauge"><div id="bar"></div></div>
+  </div>
+  <div id="hint" hidden><div id="message">タップでジャンプ！</div><div class="finger"></div></div>
+  <div id="announcer" role="status" class="sr" aria-live="polite"></div>
+  <div id="shade" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+     <button id="close" aria-label="閉じる"><canvas></canvas></button>
+     <div id="inner"></div>
+    </section>
+  </div>
+  <noscript>ゲームを遊ぶには JavaScript を有効にしてください。</noscript>
+</main>
+</body>
+</html>
